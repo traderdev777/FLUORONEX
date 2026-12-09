@@ -17,8 +17,8 @@ export const company = {
   legalName: TODO as string,
   tagline: "Industrial PTFE & Fluoropolymer Solutions",
 
-  /** TODO: production domain. Set NEXT_PUBLIC_SITE_URL in the deployment env. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Production domain (Dev, 2026-12-09). NEXT_PUBLIC_SITE_URL overrides for previews. */
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.fluoronex.tech",
 
   phone: {
     display: "+91 901 908 8160",
@@ -61,8 +61,8 @@ export const company = {
   /** TODO: LinkedIn / other profiles. Empty = hidden. */
   social: [] as { label: string; href: string }[],
 
-  /** TODO: real logo files (SVG). Until then a typographic wordmark is used. */
-  logo: TODO as string,
+  /** Approved logo (Concept 1, 2026-12-09). Square PNG used for schema/social. */
+  logo: "/brand/favicon-512.png",
 
   /**
    * TODO (confirm): does FLUORONEX actually supply PFA / FEP / ETFE / PVDF / PCTFE?

@@ -9,6 +9,7 @@ export function organizationJsonLd() {
     name: company.name,
     ...(hasValue(company.legalName) ? { legalName: company.legalName } : {}),
     url: absUrl("/"),
+    logo: absUrl(company.logo),
     description: "Industrial PTFE products and precision fluoropolymer solutions.",
     telephone: company.phone.e164,
     ...(hasValue(company.email) ? { email: company.email } : {}),

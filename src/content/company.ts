@@ -32,17 +32,17 @@ export const company = {
     prefill: "Hello FLUORONEX, I would like to discuss a PTFE requirement.",
   },
 
-  /** TODO: sales enquiry inbox (e.g. sales@…). Not shown until set. */
-  email: TODO as string,
+  /** Sales enquiry inbox (confirmed by Dev, 2026-12-09). */
+  email: "sales@fluoronex.tech",
 
   location: {
     region: "Karnataka",
     country: "India",
     countryCode: "IN",
-    /** TODO: full street address, city and PIN code. Not shown until set. */
-    streetAddress: TODO as string,
-    city: TODO as string,
-    postalCode: TODO as string,
+    /** Registered office (confirmed by Dev, 2026-12-09). */
+    streetAddress: "134/1, Albert Victor Road, 8th Cross, Chamrajpet",
+    city: "Bengaluru",
+    postalCode: "560018",
   },
 
   /** TODO: founding year. Not shown until set. */
@@ -73,7 +73,7 @@ export const company = {
 
   /** Target markets per brief. TODO: confirm wording (active exports vs. target markets). */
   markets: [
-    { region: "India", role: "Headquarters", note: "Karnataka" },
+    { region: "India", role: "Headquarters", note: "Bengaluru, Karnataka" },
     { region: "Middle East", role: "Export market", note: "Export & enquiries" },
     { region: "Europe", role: "Export market", note: "Export & enquiries" },
     { region: "Africa", role: "Export market", note: "Export & enquiries" },

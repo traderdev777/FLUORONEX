@@ -83,6 +83,12 @@ export function Footer() {
                     <br />
                   </>
                 )}
+                {hasValue(company.location.city) && (
+                  <>
+                    {company.location.city} {hasValue(company.location.postalCode) && company.location.postalCode}
+                    <br />
+                  </>
+                )}
                 {company.location.region}, {company.location.country}
               </li>
             </ul>

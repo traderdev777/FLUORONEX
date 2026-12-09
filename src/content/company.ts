@@ -17,8 +17,13 @@ export const company = {
   legalName: TODO as string,
   tagline: "Industrial PTFE & Fluoropolymer Solutions",
 
-  /** Production domain (Dev, 2026-12-09). NEXT_PUBLIC_SITE_URL overrides for previews. */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.fluoronex.tech",
+  /** Intended domain www.fluoronex.tech (not purchased yet, 2026-12-09). Until it is
+   *  connected, Vercel's production URL is used so canonicals/sitemap stay valid. */
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://www.fluoronex.tech"),
 
   phone: {
     display: "+91 901 908 8160",

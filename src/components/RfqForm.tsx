@@ -24,16 +24,30 @@ const UNITS = ["pcs", "kg", "metres", "sheets", "sets"];
 
 type Errors = Partial<Record<string, string>>;
 
+/**
+ * rfq      — product quotation (home page, product pages)
+ * drawing  — custom part made to drawing (/custom-engineering)
+ * general  — general enquiry, no quotation fields (/contact)
+ */
+export type FormVariant = "rfq" | "drawing" | "general";
+
+const SUBJECTS = ["Product enquiry", "Technical question", "Existing enquiry follow-up", "Supplier / partnership", "Other"];
+
 export function RfqForm({
   tone = "light",
   defaultProduct,
   compact = false,
+  variant = "rfq",
 }: {
   tone?: "light" | "dark";
   defaultProduct?: string;
   compact?: boolean;
+  variant?: FormVariant;
 }) {
   const dark = tone === "dark";
+  const isRfq = variant === "rfq";
+  const isDrawing = variant === "drawing";
+  const isGeneral = variant === "general";
   const defaultCat = defaultProduct ? products.find((p) => p.slug === defaultProduct)?.category ?? "" : "";
   const [cat, setCat] = useState<string>(defaultCat);
   const [files, setFiles] = useState<File[]>([]);
@@ -75,12 +89,16 @@ export function RfqForm({
       if (!String(fd.get(k) ?? "").trim()) e[k] = msg;
     };
     req("name", "Please enter your name");
-    req("company", "Please enter your company");
     req("email", "Please enter your email");
-    req("phone", "Please enter a phone number");
-    req("country", "Please enter your country");
-    req("quantity", "Please give an approximate quantity");
-    if (!compact) req("requirement", "Please describe the requirement");
+    if (isGeneral) {
+      req("requirement", "Please enter a message");
+    } else {
+      req("company", "Please enter your company");
+      req("phone", "Please enter a phone number");
+      req("country", "Please enter your country");
+      req("quantity", "Please give an approximate quantity");
+      if (!compact || isDrawing) req("requirement", isDrawing ? "Please describe the part" : "Please describe the requirement");
+    }
     const email = String(fd.get("email") ?? "");
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) e.email = "Please enter a valid email";
     const phone = String(fd.get("phone") ?? "").replace(/[\s\-()]/g, "");
@@ -99,7 +117,8 @@ export function RfqForm({
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
-    fd.set("currency", currency);
+    fd.set("formType", variant);
+    if (!isGeneral) fd.set("currency", currency);
     fd.delete("files");
     files.forEach((file) => fd.append("files", file));
     setState("sending");
@@ -146,7 +165,7 @@ export function RfqForm({
         <Err k="name" />
       </div>
       <div className="col-span-2 sm:col-span-1">
-        <label className={lbl} htmlFor="rfq-company">Company *</label>
+        <label className={lbl} htmlFor="rfq-company">Company {isGeneral ? "" : "*"}</label>
         <input id="rfq-company" name="company" autoComplete="organization" className={f} {...inv("company")} />
         <Err k="company" />
       </div>
@@ -156,16 +175,32 @@ export function RfqForm({
         <Err k="email" />
       </div>
       <div className="col-span-2 sm:col-span-1">
-        <label className={lbl} htmlFor="rfq-phone">Phone / WhatsApp *</label>
+        <label className={lbl} htmlFor="rfq-phone">Phone / WhatsApp {isGeneral ? "" : "*"}</label>
         <input id="rfq-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91 …" className={f} {...inv("phone")} />
         <Err k="phone" />
       </div>
-      <div className={compact ? "col-span-2" : "col-span-2 sm:col-span-1"}>
-        <label className={lbl} htmlFor="rfq-country">Country *</label>
+      <div className={compact && isRfq ? "col-span-2" : "col-span-2 sm:col-span-1"}>
+        <label className={lbl} htmlFor="rfq-country">Country {isGeneral ? "" : "*"}</label>
         <input id="rfq-country" name="country" autoComplete="country-name" className={f} {...inv("country")} />
         <Err k="country" />
       </div>
-      {!compact && (
+      {isGeneral && (
+        <div className="col-span-2 sm:col-span-1">
+          <label className={lbl} htmlFor="rfq-subject">Subject</label>
+          <select id="rfq-subject" name="subject" className={f} defaultValue={SUBJECTS[0]}>
+            {SUBJECTS.map((s) => (
+              <option key={s}>{s}</option>
+            ))}
+          </select>
+        </div>
+      )}
+      {isDrawing && (
+        <div className="col-span-2 sm:col-span-1">
+          <label className={lbl} htmlFor="rfq-part">Part name / drawing no.</label>
+          <input id="rfq-part" name="partName" placeholder="e.g. Valve seat, DRG-1042 rev B" className={f} />
+        </div>
+      )}
+      {isRfq && !compact && (
         <div className="col-span-2 sm:col-span-1">
           <label className={lbl} htmlFor="rfq-category">Product category</label>
           <select id="rfq-category" name="category" className={f} value={cat} onChange={(e) => setCat(e.target.value)}>
@@ -176,6 +211,7 @@ export function RfqForm({
           </select>
         </div>
       )}
+      {isRfq && (
       <div className="col-span-2 sm:col-span-1">
         <label className={lbl} htmlFor="rfq-product">Product</label>
         <select id="rfq-product" name="product" className={f} defaultValue={defaultProduct ?? ""}>
@@ -185,6 +221,9 @@ export function RfqForm({
           ))}
         </select>
       </div>
+      )}
+      {!isGeneral && (
+      <>
       <div className="col-span-2 sm:col-span-1">
         <label className={lbl} htmlFor="rfq-grade">Material grade</label>
         <select id="rfq-grade" name="grade" className={f} defaultValue="">
@@ -206,11 +245,35 @@ export function RfqForm({
         </div>
         <Err k="quantity" />
       </div>
+      </>
+      )}
+      {isRfq && (
       <div className="col-span-2 sm:col-span-1">
         <label className={lbl} htmlFor="rfq-dims">Dimensions / size</label>
         <input id="rfq-dims" name="dimensions" placeholder="e.g. Ø50 × 1000 mm" className={f} />
       </div>
-      {!compact && (
+      )}
+      {isDrawing && (
+        <>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={lbl} htmlFor="rfq-temp">Operating temperature</label>
+            <input id="rfq-temp" name="operatingTemp" placeholder="e.g. −20 to +180 °C" className={f} />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={lbl} htmlFor="rfq-pressure">Operating pressure</label>
+            <input id="rfq-pressure" name="operatingPressure" placeholder="e.g. 16 bar" className={f} />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={lbl} htmlFor="rfq-media">Media in contact</label>
+            <input id="rfq-media" name="media" placeholder="e.g. 98% H₂SO₄, steam" className={f} />
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <label className={lbl} htmlFor="rfq-date">Required by</label>
+            <input id="rfq-date" name="requiredBy" type="date" className={f} />
+          </div>
+        </>
+      )}
+      {isRfq && !compact && (
         <>
           <div className="col-span-2 sm:col-span-1">
             <label className={lbl} htmlFor="rfq-app">Application / media / temperature</label>
@@ -223,6 +286,7 @@ export function RfqForm({
         </>
       )}
 
+      {!isGeneral && (
       <div className="col-span-2">
         <span className={lbl}>Quotation currency *</span>
         <div className={`inline-flex border ${dark ? "border-white/20" : "border-steel-300"}`} role="radiogroup" aria-label="Quotation currency">
@@ -244,22 +308,32 @@ export function RfqForm({
           ))}
         </div>
       </div>
+      )}
 
       <div className="col-span-2">
-        <label className={lbl} htmlFor="rfq-req">Requirement details {compact ? "" : "*"}</label>
+        <label className={lbl} htmlFor="rfq-req">
+          {isGeneral ? "Message *" : isDrawing ? "Part description & critical features *" : `Requirement details ${compact ? "" : "*"}`}
+        </label>
         <textarea
           id="rfq-req"
           name="requirement"
-          rows={compact ? 3 : 4}
+          rows={compact ? 3 : isGeneral ? 5 : 4}
           className={`${f} h-auto py-3 leading-relaxed`}
-          placeholder="Grade, tolerances, operating conditions, annual volume…"
+          placeholder={
+            isGeneral
+              ? "How can we help?"
+              : isDrawing
+                ? "Function of the part, critical dimensions and tolerances, mating material, annual volume…"
+                : "Grade, tolerances, operating conditions, annual volume…"
+          }
           {...inv("requirement")}
         />
         <Err k="requirement" />
       </div>
 
+      {!isGeneral && (
       <div className="col-span-2">
-        <span className={lbl}>Drawings & attachments</span>
+        <span className={lbl}>{isDrawing ? "Drawings & 3D models (recommended)" : "Drawings & attachments"}</span>
         <div
           className={`flex flex-col items-start gap-3 border border-dashed px-5 py-5 sm:flex-row sm:items-center sm:justify-between ${
             dark ? "border-white/25" : "border-steel-300"
@@ -302,6 +376,7 @@ export function RfqForm({
         )}
         <Err k="files" />
       </div>
+      )}
 
       <div className="col-span-2">
         <label className={`flex items-start gap-3 text-[13px] leading-relaxed ${dark ? "text-white/60" : "text-steel-600"}`}>
@@ -313,7 +388,7 @@ export function RfqForm({
 
       <div className="col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button type="submit" disabled={state === "sending"} className="btn btn-primary group min-w-[220px] disabled:opacity-60">
-          {state === "sending" ? "Sending…" : "Submit enquiry"}
+          {state === "sending" ? "Sending…" : isDrawing ? "Submit drawing enquiry" : isGeneral ? "Send message" : "Submit enquiry"}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </button>
         {state === "error" && (

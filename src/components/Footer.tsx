@@ -40,11 +40,13 @@ export function Footer() {
             <p className="label text-white/40">Company</p>
             <ul className="mt-5 space-y-2.5">
               {[
+                ["About", "/about"],
+                ["Custom Engineering", "/custom-engineering"],
+                ["Technical Library", "/technical-library"],
                 ["Industries", "/#industries"],
-                ["Engineering", "/#engineering"],
-                ["Materials", "/#materials"],
                 ["Quality", "/#quality"],
                 ["Global", "/#global"],
+                ["Contact", "/contact"],
                 ["Request a Quote", "/#rfq"],
               ].map(([l, h]) => (
                 <li key={h}>

@@ -8,10 +8,16 @@ import { company } from "@/content/company";
 import { Wordmark } from "./Wordmark";
 import { ArrowRight, Close, Phone, Plus } from "./Icons";
 
-const NAV = [
-  { label: "Industries", href: "/#industries" },
-  { label: "Engineering", href: "/#engineering" },
-  { label: "Materials", href: "/#materials" },
+/** `short` is shown between lg and xl, where the bar is tight; `xlOnly` hides the item there. */
+const NAV: { label: string; href: string; short?: string; xlOnly?: boolean }[] = [
+  { label: "Industries", href: "/#industries", xlOnly: true },
+  { label: "Custom Engineering", href: "/custom-engineering", short: "Engineering" },
+  { label: "Technical Library", href: "/technical-library", short: "Library" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+/** Secondary links shown only in the mobile menu. */
+const NAV_MORE = [
   { label: "Quality", href: "/#quality" },
   { label: "Global", href: "/#global" },
 ];
@@ -80,7 +86,7 @@ export function Header() {
             <Wordmark />
           </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
             <button
               type="button"
               className={`relative text-[14px] font-medium transition-opacity hover:opacity-100 ${mega ? "opacity-100" : "opacity-80"}`}
@@ -100,9 +106,17 @@ export function Header() {
                 key={n.href}
                 href={n.href}
                 onMouseEnter={scheduleClose}
-                className="text-[14px] font-medium opacity-80 transition-opacity hover:opacity-100"
+                aria-current={pathname === n.href ? "page" : undefined}
+                className={`whitespace-nowrap text-[14px] font-medium transition-opacity hover:opacity-100 ${pathname === n.href ? "opacity-100" : "opacity-80"} ${n.xlOnly ? "hidden xl:inline" : ""}`}
               >
-                {n.label}
+                {n.short ? (
+                  <>
+                    <span className="xl:hidden">{n.short}</span>
+                    <span className="hidden xl:inline">{n.label}</span>
+                  </>
+                ) : (
+                  n.label
+                )}
               </Link>
             ))}
           </nav>
@@ -110,12 +124,12 @@ export function Header() {
           <div className="flex items-center gap-5">
             <a
               href={company.phone.tel}
-              className="hidden items-center gap-2 text-[13px] font-medium opacity-80 hover:opacity-100 xl:flex"
+              className="hidden items-center gap-2 whitespace-nowrap text-[13px] font-medium opacity-80 hover:opacity-100 2xl:flex"
             >
               <Phone className="h-3.5 w-3.5" />
               {company.phone.display}
             </a>
-            <Link href="/#rfq" className="btn btn-primary hidden h-10 px-5 text-[13px] sm:inline-flex">
+            <Link href="/#rfq" className="btn btn-primary hidden h-10 whitespace-nowrap px-5 text-[13px] sm:inline-flex">
               Request a Quote
             </Link>
             <button
@@ -155,8 +169,12 @@ export function Header() {
                   View full catalogue
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href="/#engineering" className="group inline-flex items-center gap-2 text-[14px] font-medium text-steel-600 hover:text-navy-900">
+                <Link href="/custom-engineering" className="group inline-flex items-center gap-2 text-[14px] font-medium text-steel-600 hover:text-navy-900">
                   Custom parts to drawing
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link href="/technical-library" className="group inline-flex items-center gap-2 text-[14px] font-medium text-steel-600 hover:text-navy-900">
+                  Technical library
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -250,6 +268,15 @@ export function Header() {
             {[{ label: "All products", href: "/products" }, ...NAV].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} onClick={() => setMobile(false)} className="display block py-1.5 text-[30px] leading-tight">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6 flex gap-6 border-t border-white/10 pt-6">
+            {NAV_MORE.map((n) => (
+              <li key={n.href}>
+                <Link href={n.href} onClick={() => setMobile(false)} className="text-[15px] text-white/65 hover:text-white">
                   {n.label}
                 </Link>
               </li>

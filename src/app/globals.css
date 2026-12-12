@@ -95,6 +95,7 @@
   }
   .field-dark {
     @apply border-white/20 bg-transparent text-white placeholder:text-white/35 focus:border-white;
+    color-scheme: dark;
   }
 
   /* Technical table */

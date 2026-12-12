@@ -27,6 +27,28 @@ import img_water from "@/assets/renders/ind-water.webp";
 import img_pumps from "@/assets/renders/ind-pumps.webp";
 import img_petrochem from "@/assets/renders/ind-petrochem.webp";
 import rodsMouldedImg from "@/assets/renders/rods-moulded.webp";
+import img_moulded_sheets from "@/assets/renders/p-moulded-sheets.webp";
+import img_guide_rings from "@/assets/renders/p-guide-rings.webp";
+import img_seals from "@/assets/renders/p-seals.webp";
+import img_machined_gaskets from "@/assets/renders/p-machined-gaskets.webp";
+import img_spacers from "@/assets/renders/p-spacers.webp";
+import img_rollers from "@/assets/renders/p-rollers.webp";
+import img_precision_parts from "@/assets/renders/p-precision-parts.webp";
+import img_ring_gaskets from "@/assets/renders/p-ring-gaskets.webp";
+import img_backup_rings from "@/assets/renders/p-backup-rings.webp";
+import img_sealing_rings from "@/assets/renders/p-sealing-rings.webp";
+import img_modified_ptfe from "@/assets/renders/p-modified-ptfe.webp";
+import img_special_compounds from "@/assets/renders/p-special-compounds.webp";
+import img_glass_filled from "@/assets/renders/p-glass-filled.webp";
+import img_carbon_filled from "@/assets/renders/p-carbon-filled.webp";
+import img_graphite_filled from "@/assets/renders/p-graphite-filled.webp";
+import img_bronze_filled from "@/assets/renders/p-bronze-filled.webp";
+import img_steel_filled from "@/assets/renders/p-steel-filled.webp";
+import img_pfa from "@/assets/renders/p-pfa.webp";
+import img_fep from "@/assets/renders/p-fep.webp";
+import img_etfe from "@/assets/renders/p-etfe.webp";
+import img_pvdf from "@/assets/renders/p-pvdf.webp";
+import img_pctfe from "@/assets/renders/p-pctfe.webp";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -281,7 +303,7 @@ export const products: Product[] = [
   p("ptfe-films", "PTFE Films", "ptfe-stock-shapes", "Thin skived PTFE film for insulation, release and low-friction layers.", ["Electrical insulation", "Release films"], { image: img_films }),
   p("ptfe-tapes", "PTFE Tapes", "ptfe-stock-shapes", "PTFE tapes for thread sealing, insulation wrapping and anti-stick surfaces.", ["Thread sealing", "Insulation wrap"], { image: img_tapes }),
   p("ptfe-skived-sheets", "PTFE Skived Sheets", "ptfe-stock-shapes", "Sheets skived from moulded billets — uniform thickness and fine surface.", ["Gaskets", "Diaphragms", "Insulation"], { image: img_skived }),
-  p("ptfe-moulded-sheets", "PTFE Moulded Sheets", "ptfe-stock-shapes", "Compression-moulded PTFE sheets in heavier thicknesses for machining.", ["Machined plates", "Bearing pads"]),
+  p("ptfe-moulded-sheets", "PTFE Moulded Sheets", "ptfe-stock-shapes", "Compression-moulded PTFE sheets in heavier thicknesses for machining.", ["Machined plates", "Bearing pads"], { image: img_moulded_sheets }),
   p("ptfe-moulded-rods", "PTFE Moulded Rods", "ptfe-stock-shapes", "Large-diameter compression-moulded PTFE rods with low internal stress.", ["Large seats", "Heavy bushes"], { image: rodsMouldedImg }),
   p("ptfe-granules-powders", "PTFE Granules & Powders", "ptfe-stock-shapes", "PTFE resin granules and powders for moulding and compounding.", ["Moulding", "Compounding"], { image: img_powder }),
 
@@ -290,44 +312,44 @@ export const products: Product[] = [
   p("ptfe-sleeves", "PTFE Sleeves", "machined-components", "Thin- and thick-walled PTFE sleeves for shafts, liners and insulation.", ["Shaft sleeves", "Liners"], { image: img_sleeves }),
   p("ptfe-bearings", "PTFE Bearings", "machined-components", "Plain and slide bearings exploiting PTFE's low friction under dry running.", ["Slide bearings", "Bridge bearings"], { image: img_bearings }),
   p("ptfe-wear-rings", "PTFE Wear Rings", "machined-components", "Wear rings for pumps and hydraulic cylinders, typically in filled grades.", ["Pumps", "Hydraulics"], { image: img_rings }),
-  p("ptfe-guide-rings", "PTFE Guide Rings", "machined-components", "Guide rings and strips that centre pistons and rods while preventing metal contact.", ["Cylinders", "Actuators"]),
+  p("ptfe-guide-rings", "PTFE Guide Rings", "machined-components", "Guide rings and strips that centre pistons and rods while preventing metal contact.", ["Cylinders", "Actuators"], { image: img_guide_rings }),
   p("ptfe-piston-rings", "PTFE Piston Rings", "machined-components", "Piston rings for oil-free compressors in carbon, graphite or bronze-filled PTFE.", ["Compressors"], { image: img_pistonrings }),
   p("ptfe-valve-seats", "PTFE Valve Seats", "machined-components", "Ball and butterfly valve seats machined for tight shut-off in corrosive service.", ["Ball valves", "Butterfly valves"], { image: img_engineering }),
-  p("ptfe-seals", "PTFE Seals", "machined-components", "Machined PTFE seals for rotary and reciprocating duty.", ["Rotary shafts", "Reciprocating rods"]),
-  p("machined-ptfe-gaskets", "Machined PTFE Gaskets", "machined-components", "Gaskets machined from PTFE stock for non-standard profiles and thicknesses.", ["Flanges", "Covers"]),
+  p("ptfe-seals", "PTFE Seals", "machined-components", "Machined PTFE seals for rotary and reciprocating duty.", ["Rotary shafts", "Reciprocating rods"], { image: img_seals }),
+  p("machined-ptfe-gaskets", "Machined PTFE Gaskets", "machined-components", "Gaskets machined from PTFE stock for non-standard profiles and thicknesses.", ["Flanges", "Covers"], { image: img_machined_gaskets }),
   p("ptfe-washers", "PTFE Washers", "machined-components", "Insulating and low-friction PTFE washers in standard and custom sizes.", ["Fasteners", "Insulation"], { image: img_washers }),
-  p("ptfe-spacers", "PTFE Spacers", "machined-components", "Dimensionally stable PTFE spacers for electrical and mechanical assemblies.", ["Assemblies", "Insulation"]),
-  p("ptfe-rollers", "PTFE Rollers", "machined-components", "Non-stick PTFE rollers and roller covers for handling and processing lines.", ["Conveyors", "Processing lines"]),
+  p("ptfe-spacers", "PTFE Spacers", "machined-components", "Dimensionally stable PTFE spacers for electrical and mechanical assemblies.", ["Assemblies", "Insulation"], { image: img_spacers }),
+  p("ptfe-rollers", "PTFE Rollers", "machined-components", "Non-stick PTFE rollers and roller covers for handling and processing lines.", ["Conveyors", "Processing lines"], { image: img_rollers }),
   p("custom-cnc-ptfe-components", "Custom CNC PTFE Components", "machined-components", "Turned and milled PTFE parts produced to your drawing and material grade.", ["To drawing"], { image: machinedImg }),
-  p("precision-ptfe-parts", "Precision PTFE Parts", "machined-components", "Close-tolerance PTFE parts for instrumentation, laboratory and electronic use.", ["Instrumentation", "Laboratory"]),
+  p("precision-ptfe-parts", "Precision PTFE Parts", "machined-components", "Close-tolerance PTFE parts for instrumentation, laboratory and electronic use.", ["Instrumentation", "Laboratory"], { image: img_precision_parts }),
 
   /* 03 — Sealing */
   p("ptfe-gaskets", "PTFE Gaskets", "sealing-solutions", "Cut and machined PTFE gaskets for flanged joints in aggressive media.", ["Flanged joints"], { featured: true, image: featGasketsImg }),
   p("ptfe-envelope-gaskets", "PTFE Envelope Gaskets", "sealing-solutions", "PTFE envelope over a compressible insert — chemical resistance with better sealability.", ["Glass-lined equipment", "Fragile flanges"], { image: sealingImg }),
-  p("ptfe-ring-gaskets", "PTFE Ring Gaskets", "sealing-solutions", "Flat ring gaskets in PTFE to standard flange sizes or custom dimensions.", ["Pipe flanges"]),
+  p("ptfe-ring-gaskets", "PTFE Ring Gaskets", "sealing-solutions", "Flat ring gaskets in PTFE to standard flange sizes or custom dimensions.", ["Pipe flanges"], { image: img_ring_gaskets }),
   p("ptfe-o-rings", "PTFE O-Rings", "sealing-solutions", "Solid PTFE O-rings for static seals where elastomers are not compatible.", ["Static seals"], { image: img_orings }),
-  p("ptfe-backup-rings", "PTFE Backup Rings", "sealing-solutions", "Anti-extrusion backup rings supporting O-rings at high pressure.", ["Hydraulics", "High-pressure seals"]),
+  p("ptfe-backup-rings", "PTFE Backup Rings", "sealing-solutions", "Anti-extrusion backup rings supporting O-rings at high pressure.", ["Hydraulics", "High-pressure seals"], { image: img_backup_rings }),
   p("ptfe-gland-packing", "PTFE Gland Packing", "sealing-solutions", "Braided PTFE packing for pump and valve stem sealing.", ["Pumps", "Valve stems"], { image: img_packing }),
-  p("ptfe-sealing-rings", "PTFE Sealing Rings", "sealing-solutions", "PTFE sealing rings for rotary and static sealing duties.", ["Rotary seals", "Static seals"]),
+  p("ptfe-sealing-rings", "PTFE Sealing Rings", "sealing-solutions", "PTFE sealing rings for rotary and static sealing duties.", ["Rotary seals", "Static seals"], { image: img_sealing_rings }),
   p("ptfe-diaphragms", "PTFE Diaphragms", "sealing-solutions", "Moulded and machined PTFE diaphragms for pumps, valves and instruments.", ["Diaphragm valves", "Metering pumps"], { image: img_water }),
   p("ptfe-bellows", "PTFE Bellows", "sealing-solutions", "Machined PTFE bellows that absorb movement while resisting corrosive media.", ["Mechanical seals", "Couplings"], { image: img_pumps }),
   p("ptfe-expansion-joints", "PTFE Expansion Joints", "sealing-solutions", "PTFE expansion joints absorbing thermal movement and vibration in corrosive lines.", ["Piping", "Vessels"], { image: img_petrochem }),
 
   /* 04 — Filled PTFE */
-  p("glass-filled-ptfe", "Glass-Filled PTFE", "filled-ptfe-compounds", "Glass-fibre reinforced PTFE with improved creep and wear resistance.", ["Seats", "Bearings"]),
-  p("carbon-filled-ptfe", "Carbon-Filled PTFE", "filled-ptfe-compounds", "Carbon-filled PTFE for high compressive strength and wear resistance.", ["Piston rings", "Seals"]),
-  p("graphite-filled-ptfe", "Graphite-Filled PTFE", "filled-ptfe-compounds", "Graphite-filled PTFE for low friction against soft mating surfaces.", ["Dry-running parts"]),
-  p("bronze-filled-ptfe", "Bronze-Filled PTFE", "filled-ptfe-compounds", "Bronze-filled PTFE with excellent creep resistance and heat dissipation.", ["Guide rings", "Hydraulics"]),
-  p("stainless-steel-filled-ptfe", "Stainless-Steel-Filled PTFE", "filled-ptfe-compounds", "Stainless-steel filled PTFE for high-load, high-temperature service.", ["High-load parts"]),
-  p("modified-ptfe", "Modified PTFE", "filled-ptfe-compounds", "Second-generation modified PTFE with lower creep and denser structure.", ["Valve seats", "Seals"]),
-  p("special-ptfe-compounds", "Special PTFE Compounds", "filled-ptfe-compounds", "Custom PTFE compounds formulated around a specific application.", ["On application"]),
+  p("glass-filled-ptfe", "Glass-Filled PTFE", "filled-ptfe-compounds", "Glass-fibre reinforced PTFE with improved creep and wear resistance.", ["Seats", "Bearings"], { image: img_glass_filled }),
+  p("carbon-filled-ptfe", "Carbon-Filled PTFE", "filled-ptfe-compounds", "Carbon-filled PTFE for high compressive strength and wear resistance.", ["Piston rings", "Seals"], { image: img_carbon_filled }),
+  p("graphite-filled-ptfe", "Graphite-Filled PTFE", "filled-ptfe-compounds", "Graphite-filled PTFE for low friction against soft mating surfaces.", ["Dry-running parts"], { image: img_graphite_filled }),
+  p("bronze-filled-ptfe", "Bronze-Filled PTFE", "filled-ptfe-compounds", "Bronze-filled PTFE with excellent creep resistance and heat dissipation.", ["Guide rings", "Hydraulics"], { image: img_bronze_filled }),
+  p("stainless-steel-filled-ptfe", "Stainless-Steel-Filled PTFE", "filled-ptfe-compounds", "Stainless-steel filled PTFE for high-load, high-temperature service.", ["High-load parts"], { image: img_steel_filled }),
+  p("modified-ptfe", "Modified PTFE", "filled-ptfe-compounds", "Second-generation modified PTFE with lower creep and denser structure.", ["Valve seats", "Seals"], { image: img_modified_ptfe }),
+  p("special-ptfe-compounds", "Special PTFE Compounds", "filled-ptfe-compounds", "Custom PTFE compounds formulated around a specific application.", ["On application"], { image: img_special_compounds }),
 
   /* 05 — Advanced fluoropolymers (availability to be confirmed) */
-  p("pfa", "PFA", "advanced-fluoropolymers", "Melt-processable perfluoroalkoxy with PTFE-like chemical resistance.", ["High-purity fluid handling"]),
-  p("fep", "FEP", "advanced-fluoropolymers", "Fluorinated ethylene propylene — transparent, melt-processable, excellent dielectric.", ["Wire insulation", "Linings"]),
-  p("etfe", "ETFE", "advanced-fluoropolymers", "Tough, abrasion-resistant fluoropolymer with good mechanical strength.", ["Cable insulation", "Linings"]),
-  p("pvdf", "PVDF", "advanced-fluoropolymers", "Stiff, strong fluoropolymer widely used for piping and chemical equipment.", ["Piping", "Tanks"]),
-  p("pctfe", "PCTFE", "advanced-fluoropolymers", "Very low gas permeability and excellent dimensional stability at cryogenic temperatures.", ["Cryogenic seals", "Valve seats"]),
+  p("pfa", "PFA", "advanced-fluoropolymers", "Melt-processable perfluoroalkoxy with PTFE-like chemical resistance.", ["High-purity fluid handling"], { image: img_pfa }),
+  p("fep", "FEP", "advanced-fluoropolymers", "Fluorinated ethylene propylene — transparent, melt-processable, excellent dielectric.", ["Wire insulation", "Linings"], { image: img_fep }),
+  p("etfe", "ETFE", "advanced-fluoropolymers", "Tough, abrasion-resistant fluoropolymer with good mechanical strength.", ["Cable insulation", "Linings"], { image: img_etfe }),
+  p("pvdf", "PVDF", "advanced-fluoropolymers", "Stiff, strong fluoropolymer widely used for piping and chemical equipment.", ["Piping", "Tanks"], { image: img_pvdf }),
+  p("pctfe", "PCTFE", "advanced-fluoropolymers", "Very low gas permeability and excellent dimensional stability at cryogenic temperatures.", ["Cryogenic seals", "Valve seats"], { image: img_pctfe }),
 ];
 
 export const productBySlug = (slug: string) => products.find((x) => x.slug === slug);

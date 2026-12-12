@@ -26,6 +26,7 @@ photography becomes available, replace file-for-file (same name, similar aspect)
 | ptfe-sheets-gaskets.webp | Spare (sheets/gaskets) |
 | quality.webp | Quality assurance |
 | global.webp | Global presence |
+| p-*.webp (added 2026-12-12) | Product images for the remaining 22 product pages |
 | ind-*.webp (17) | Industry tiles (one per industry, see src/content/industries.ts) |
 
 Total ≈ 1 MB source webp; next/image serves resized variants.
